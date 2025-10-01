@@ -434,6 +434,10 @@ static struct track_info *cmus_get_next_from_main_thread(void)
 	struct track_info *ti = play_queue_remove();
 	if (ti) {
 		play_queue_active = true;
+		if (play_library)
+			lib_set_track(lib_find_track(ti));
+		else
+			pl_set_track(ti);
 	} else {
 		if (!play_queue_active || !stop_after_queue)
 			ti = play_library ? lib_goto_next() : pl_goto_next();

@@ -52,6 +52,7 @@ void pl_create(const char *name);
 void pl_get_sort_str(char *buf, size_t size);
 void pl_set_sort_str(const char *buf);
 void pl_clear(void);
+void pl_set_track(struct track_info *ti);
 struct track_info *pl_goto_next(void);
 struct track_info *pl_goto_prev(void);
 struct track_info *pl_play_selected_row(void);

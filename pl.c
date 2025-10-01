@@ -359,6 +359,17 @@ static struct track_info *pl_play_track(struct playlist *pl, struct simple_track
 	return pl_playing_track->info;
 }
 
+void pl_set_track(struct track_info *ti)
+{
+	struct simple_track *t = NULL;
+	list_for_each_entry(t, &pl_playing->editable.head, node) {
+		if (t->info == ti) {
+			pl_play_track(pl_playing, t, false);
+			break;
+		}
+	}
+}
+
 static struct track_info *pl_play_selected_track(void)
 {
 	if (pl_empty(pl_visible))
